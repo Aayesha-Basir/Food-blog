@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About - Flavors of the Empire{% endblock %}
+
+{% block content %}
+
+<!-- MAIN CONTAINER -->
+<div class="max-w-[80%] mx-auto my-10 px-4 sm:px-6">
+    
+    <!-- CARD WRAPPER -->
+    <div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+
+        <!-- 1. HERO SECTION -->
+        <div class="relative bg-[#FFFBF0] py-24 px-6 text-center">
+            <div class="absolute top-4 left-4 right-4 bottom-4 border border-[#D4AF37]/30 rounded-lg pointer-events-none"></div>
+            
+            <h1 class="text-4xl md:text-6xl font-bold text-[#8B0000] uppercase tracking-widest mb-4">
+                Our Story
+            </h1>
+            <p class="text-[#D4AF37] text-lg md:text-xl italic font-serif max-w-2xl mx-auto">
+                "Discover the essence of Mughlai cuisine, one royal recipe at a time."
+            </p>
+        </div>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section class="px-8 py-16 md:px-16">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                
+                <!-- Image with Gold Frame Effect -->
+                <div class="md:col-span-5 flex justify-center relative">
+                    <!-- The Gold Background Offset -->
+                    <div class="absolute inset-0 bg-[#D4AF37] transform translate-x-3 translate-y-3 rounded-lg"></div>
+                    <!-- The Image -->
+<img src="{% static 'images/myphoto.jpg' %}" 
+     alt="Aayesha Basir"
+     class="relative rounded-lg shadow-lg w-full h-auto object-cover border-4 border-white">
+
+                </div>
+
+                <!-- Text Content -->
+                <div class="md:col-span-7">
+                    <h3 class="text-[#D4AF37] uppercase tracking-widest font-bold text-sm mb-2">The Taste Maker </h3>
+                    <h2 class="text-4xl font-bold text-[#8B0000] mb-6 font-serif">Hello, I’m Aayesha</h2>
+                    
+                    <div class="space-y-4 text-gray-700 text-lg leading-relaxed font-serif">
+                        <p>
+                            Cooking has always been more than just food for me — it is an emotion, a comfort, and a quiet form of art. I grew up surrounded by aromas of spices, slow-cooked gravies, and the warmth of homemade meals.
+                        </p>
+                        <p>
+                            Over the years, my love for Mughlai cuisine grew deeply, not just for its taste, but for its history, richness, and the royal charm it carries.
+                        </p>
+                        <p class="font-medium text-[#8B0000] italic">
+                            "I believe food connects people in ways nothing else can."
+                        </p>
+                        <p>
+                            Creating this blog gave me a peaceful space where I can express my creativity, blend tradition with simplicity, and inspire others to discover the beauty of cooking.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex justify-center items-center gap-4 px-16">
+            <div class="h-px bg-gray-200 w-full"></div>
+            <div class="text-[#D4AF37] text-2xl">*</div>
+            <div class="h-px bg-gray-200 w-full"></div>
+        </div>
+
+        <!-- 3. ABOUT THE BLOG & MISSION (Combined for better flow) -->
+        <section class="px-8 py-16 md:px-24 text-center">
+            
+            <h2 class="text-3xl font-bold text-[#8B0000] uppercase tracking-wide mb-8">
+                The Heritage
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12 text-left">
+                <!-- Column 1: About The Blog -->
+                <div>
+                    <h4 class="font-bold text-gray-900 text-xl mb-3 border-b-2 border-[#D4AF37] inline-block pb-1">About This Blog</h4>
+                    <p class="text-gray-700 leading-relaxed font-serif mb-4">
+                        This blog is a celebration of Mughlai heritage. Here, you will find everything — from luxurious curries and flavorful biryanis to delicate desserts perfected in the Mughal era.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed font-serif">
+                        My aim is to bring those royal flavors to your kitchen in the simplest, most approachable way. Every post is crafted with attention to taste, authenticity, and ease.
+                    </p>
+                </div>
+
+                <!-- Column 2: Why I Started -->
+                <div>
+                    <h4 class="font-bold text-gray-900 text-xl mb-3 border-b-2 border-[#D4AF37] inline-block pb-1">Why I Started</h4>
+                    <p class="text-gray-700 leading-relaxed font-serif mb-4">
+                        I created this blog with a simple dream: to share the beauty of Mughlai food and keep its royal flavors alive in a modern world.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed font-serif">
+                        Mughlai cuisine has always fascinated me — the slow cooking, the balance of spices, and the elegance in every bite. This blog is my way of preserving history and celebrating culture.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Closing Statement -->
+            <div class="mt-16 bg-[#FFFBF0] p-8 rounded-lg border border-[#D4AF37]/30">
+                <p class="text-gray-800 text-lg font-serif italic">
+                    "I hope every recipe you try brings a little more warmth, creativity, and love into your home."
+                </p>
+            </div>
+
+        </section>
+
+        <!-- 4. SIGNATURE FOOTER -->
+        <div class="bg-[#8B0000] py-8 text-center">
+            <p class="text-white/80 text-sm uppercase tracking-widest mb-2">With Love & Spices</p>
+            <h3 class="text-3xl text-[#D4AF37] font-serif italic">Aayesha Basir</h3>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

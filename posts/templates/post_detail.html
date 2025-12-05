@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Flavors of the Empire{% endblock %}
+
+{% block content %}
+<div class="w-[85%] mx-auto my-10 px-4 sm:px-6">
+    
+    <article class="bg-white rounded-xl shadow-2xl overflow-hidden border-t-4 border-accent">
+        
+        <div class="w-full h-[700px] relative group">
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-contain">
+                <div class="absolute inset-0 bg-accent opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+            {% else %}
+                <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                    <span class="text-gray-500 text-xl uppercase tracking-widest">Image Unavailable</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="p-8 md:p-12">
+
+            <header class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-primary uppercase tracking-wider mb-3">
+                    {{ post.title }}
+                </h1>
+
+                <div class="flex justify-center items-center space-x-2 text-gray-500 text-sm font-medium uppercase tracking-widest">
+                    <span>Posted on</span>
+                    <span class="text-accent">•</span>
+                    <span>{{ post.created_at|default:"Unknown Date"|date:"F j, Y" }}</span>
+                </div>
+            </header>
+
+            <hr class="border-gray-200 mb-8">
+
+            <section class="mb-10">
+                <div class="bg-gray-50 border-l-4 border-primary p-6 rounded-r-lg italic text-lg text-gray-700 leading-relaxed">
+                    "{{ post.description }}"
+                </div>
+            </section>
+
+            <section class="prose max-w-none">
+                <h2 class="text-2xl font-bold text-primary mb-4 uppercase tracking-wide border-b-2 border-accent inline-block pb-1">
+                    The Recipe
+                </h2>
+                
+                <div class="text-gray-800 text-lg leading-relaxed whitespace-pre-line mt-4">
+                    {{ post.recipe }}
+                </div>
+            </section>
+
+            <div class="mt-12 pt-8 border-t border-gray-100 flex justify-between items-center">
+                <a href="{% url 'home' %}" class="text-gray-500 hover:text-primary transition font-medium flex items-center">
+                    <span class="mr-2">←</span> Back to Home
+                </a>
+                
+              
+            </div>
+
+        </div>
+    </article>
+</div>
+{% endblock %}

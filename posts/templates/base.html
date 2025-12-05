@@ -1,0 +1,65 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Delish Diaries{% endblock %}</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#8B0000",
+             accent: "#D4AF37",
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-gray-50">
+
+<header class="bg-primary shadow-md sticky top-0 z-10 w-full">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16 w-full">
+        <div class="flex items-center space-x-5">
+            <img src="{% static 'images/logo.jpg' %}" alt="Logo" class="h-12 rounded-full w-12 object-cover">
+            <a href="{% url 'home' %}" class="text-2xl font-bold text-white">
+                Delish Diaries
+                <span class="text-lg font-bold">- Flavors of the Empire</span>
+            </a>
+        </div>
+
+        <nav class="flex space-x-6">
+            <a href="{% url 'home' %}" 
+               class="font-semibold pb-1 {% if request.path == '/' %}text-white border-b-2 border-white{% else %}text-white hover:text-accent{% endif %}">
+               Home
+            </a>
+            <a href="{% url 'blog' %}" 
+               class="font-semibold pb-1 {% if request.path == '/blog/' %}text-white border-b-2 border-white{% else %}text-white hover:text-accent{% endif %}">
+               Blog
+            </a>
+            <a href="{% url 'about' %}" 
+               class="font-semibold pb-1 {% if request.path == '/about/' %}text-white border-b-2 border-white{% else %}text-white hover:text-accent{% endif %}">
+               About
+            </a>
+        </nav>
+    </div>
+</div>
+
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="pt-6">
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>
